@@ -630,7 +630,7 @@ body.adm-on .wedding-wing{display:none}
     document.getElementById('admRsvpBody').innerHTML='<div class="qk-empty">Đang tải…</div>';
     document.getElementById('admWishBody').innerHTML='<div class="qk-empty">Đang tải…</div>';
     whenDB(function(){
-      window.WeddingDB.loadAll().then(function(list){ ALL=list; window.__qkAll=list; render(); window.dispatchEvent(new Event('qk-data')); })
+      window.WeddingDB.loadAll().then(function(list){ list=list.filter(function(x){return x.sign!=='gai';}); ALL=list; window.__qkAll=list; render(); window.dispatchEvent(new Event('qk-data')); })
         .catch(function(err){ document.getElementById('admRsvpBody').innerHTML='<div class="qk-empty">Lỗi tải: '+esc(err.message)+'</div>'; document.getElementById('admWishBody').innerHTML=''; console.error(err); });
     });
   }
